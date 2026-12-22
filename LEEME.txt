@@ -1,0 +1,17 @@
+Broadway '87 - paquete listo para alojar
+
+Subir estos archivos tal cual a la raiz del repositorio (gianfrancocusati-dot/broadway87):
+  index.html            el juego, con las etiquetas de iOS y el enlace al manifest ya puestos
+  manifest.json         display: fullscreen, orientation: landscape, start_url: ./
+  icon-180.png          apple-touch-icon (iPhone)
+  icon-192.png          icono Android / favicon
+  icon-512.png          icono Android grande
+  icon-512-maskable.png icono adaptable de Android (con margen)
+
+Activar GitHub Pages: Settings > Pages > Deploy from a branch > main / (root).
+Todas las rutas son relativas, asi que funciona igual en /broadway87/ que en juego.broadwaypizza.es.
+
+Cambios respecto a la version de claude.ai:
+- Cabecera HTML limpia (sin restos del visor de claude.ai).
+- En iPhone sin instalar, el aviso explica como anadirlo a la pantalla de inicio.
+- Abierto desde el icono (modo app), se ocultan el boton y el aviso de pantalla completa.
