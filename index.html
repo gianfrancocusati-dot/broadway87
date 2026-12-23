@@ -140,6 +140,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .lootl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
 .lootl span{font-size:12px;border:1px solid;border-radius:6px;padding:1px 6px}
 @media (max-height:560px){#title .logo{font-size:clamp(34px,8vh,60px)}#title canvas[id^=tH]{width:clamp(30px,7vh,52px)!important}#title .sub{margin:4px 0 0;font-size:15px}#title .intro,#title .keys{display:none}#title .big{min-height:46px;font-size:19px;margin-top:6px}#title #fsTip{margin-top:6px!important;font-size:12px}#title .fine{margin:6px auto 0}}
+@media (max-height:480px){.ov{padding-top:calc(var(--st) + 6px);padding-bottom:calc(var(--sb) + 6px)}.ov .box{padding:10px 14px}.ov .box h2{font-size:22px;margin:0 0 2px}.ov .cardrow{margin-top:6px;gap:8px}.ov .big{min-height:44px;font-size:18px;margin:6px 0 0}
+#tut .card{padding:6px 8px;gap:2px;justify-content:flex-start}#tut .card b{font-size:15px}#tut .card span{font-size:12px;line-height:1.2}#tut .fine{margin:6px 0 0;font-size:12px;line-height:1.2}#cards .card{min-height:120px;padding:8px}
+#pz .box{width:min(100%,680px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}#pz h2,#pz #resume,#pz .fine{grid-column:1/-1}#pz .big{font-size:15px;padding:0 8px}#pz .fine{margin:8px 0 0}}
 #rot{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:#0d0b14;padding:24px;z-index:9}
 #rot .ph{width:60px;height:96px;border:4px solid var(--y);border-radius:10px;margin:0 auto 16px;animation:rt 2s ease-in-out infinite}
 @keyframes rt{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
@@ -172,11 +175,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
  <div>
   <div style="display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,3vw,28px)"><canvas id="tH1" width="14" height="20" style="width:clamp(42px,8vw,84px);image-rendering:pixelated"></canvas><div class="logo">BROADWAY <b>'87</b></div><canvas id="tH2" width="14" height="20" style="width:clamp(42px,8vw,84px);image-rendering:pixelated"></canvas></div>
   <div class="sub">Misión 1 · Noche en Broadway</div>
-  <p class="fine intro" style="max-width:560px;margin:10px auto">Nueva York, 1987. La banda de Los Cromados ha tomado las calles alrededor de la pizzería. Coge un arma, despeja el barrio y derriba a su jefe. Cada jefe vencido da una recompensa real en Broadway NY Pizza.</p>
+  <p class="fine intro" style="max-width:560px;margin:10px auto">Nueva York, 1987. La banda de Los Cromados ha tomado las calles alrededor de la pizzería. Coge un arma, despeja el barrio y derriba a su jefe. Prototipo: los premios que aparecen son de muestra y aún no se pueden canjear.</p>
   <button class="big" id="play">JUGAR</button><button class="big alt" id="fs">PANTALLA COMPLETA</button>
   <p class="fine" id="fsTip" hidden style="max-width:520px;margin:10px auto 0;color:#ffd27a"></p>
   <p class="fine keys" style="margin-top:12px">Móvil en horizontal con dos joysticks · Ordenador: WASD, ratón, espacio (esquivar), Q (habilidad), E (coger), R (recargar), 1/2 (armas)</p>
-  <p class="fine">Prototipo de concepto para Broadway NY Pizza · pixel art y sonido hechos a mano en código</p>
+  <p class="fine">Prototipo para Broadway NY Pizza: los premios son de muestra, aún no canjeables · pixel art y sonido hechos a mano en código</p>
  </div>
 </div>
 
@@ -625,7 +628,7 @@ function newPlayer(heroKey){const H=HEROES[heroKey];return{hero:heroKey,H,x:15*T
  w:[null,null],cur:0,fireT:0,burstN:0,burstT:0,relT:0,dodgeT:0,dodgeCD:0,dx:0,dy:0,inv:0,abilT:0,level:1,xp:0,xpNext:12,streak:0,frenzy:0,rollshots:0,hurtT:0,
  m:{rate:1,dmg:1,spd:1,crit:.05,streak:false,chain:0,cd:1,rollshot:false,magnet:1,heal:1,mag:1,rel:H.rel||1,abil:1,pierce:0,critMul:2,chainJumps:1,dodgeCd:1,rollMul:2,shRegen:1,tokenHeal:0,xpMul:1},sup:0,supT:0,supTick:0,cards:[]}}
 function startMission(){const p=newPlayer(SV.hero);
- const lw=SV.load.map(i=>i!=null&&SV.arsenal[i]?deserW(SV.arsenal[i]):null);
+ const lw=SV.load.map(i=>i!=null&&SV.arsenal[i]?Object.assign(deserW(SV.arsenal[i]),{ao:SV.arsenal[i]}):null);
  p.w[0]=lw[0]||mkWeapon('pistol',0);p.w[1]=lw[1]||null;
  G={p,t:0,enemies:[],pb:[],eb:[],pick:[],props:[],parts:[],nums:[],decals:[],fx:[],turrets:[],warn:[],bombs:[],zone:0,wave:-1,waveT:1.5,spawnQ:[],state:'play',kills:0,tokens:0,found:[],shake:0,hitstop:0,cam:{x:0,y:0},boss:null,flow:null,flowT:0,keyHave:false,chestOpen:false,stats:{dmg:0,shots:0},msgT:0,introT:0};
  for(const g of GATES)g.open=false;
@@ -1253,10 +1256,12 @@ function openCards(){if(G.state!='play'){G.pendingCards=(G.pendingCards||0)+1;re
  $('cards').hidden=false;$('cardrow').onclick=e=>{const b=e.target.closest('.card');if(!b)return;const c=ch[+b.dataset.i];c.f(G.p);G.p.cards.push(c.id);sfx('card');$('cards').hidden=true;G.state='play';toast('Mejora: <b style="color:#ffcc33">'+esc(c.n)+'</b>',1500);if(G.pendingCards>0){G.pendingCards--;setTimeout(openCards,250)}}}
 /* ---------- end ---------- */
 function endMission(win){if(G.state=='over')return;const g=G;g.state='over';hideSticks();
- const newW=g.found.filter(w=>w.rar>=0);for(const w of[...g.p.w])if(w&&!newW.includes(w)&&!g.startIds.includes(w.id))newW.push(w);
+ for(const w of g.startW)if(w.ao)w.ao.kills=w.kills;
+ const newW=g.found.filter(w=>!g.startIds.includes(w.id));for(const w of[...g.p.w])if(w&&!newW.includes(w)&&!g.startIds.includes(w.id))newW.push(w);
  for(const w of newW)SV.arsenal.push(serW(w));
  // cap arsenal: keep best 24
- if(SV.arsenal.length>24){const idx=SV.arsenal.map((o,i)=>[i,o.rar*100+(+o.seed.split('|')[0])]).sort((a,b)=>b[1]-a[1]).slice(0,24).map(a=>a[0]).sort((a,b)=>a-b);const keepL=SV.load.map(i=>i);SV.arsenal=idx.map(i=>SV.arsenal[i]);SV.load=[null,null]}
+ if(SV.arsenal.length>24){const eq=SV.load.map(i=>i!=null?SV.arsenal[i]:null);const score=o=>(eq.includes(o)?1e6:0)+o.rar*100+(+o.seed.split('|')[0]);
+  const keep=new Set(SV.arsenal.slice().sort((a,b)=>score(b)-score(a)).slice(0,24));SV.arsenal=SV.arsenal.filter(o=>keep.has(o));SV.load=eq.map(o=>{const k=o?SV.arsenal.indexOf(o):-1;return k<0?null:k})}
  SV.tokens+=g.tokens;SV.runs++;
  const time=Math.round(g.t);
  if(win){SV.wins++;if(!SV.best||time<SV.best.time)SV.best={time,kills:g.kills}}
@@ -1265,7 +1270,7 @@ function endMission(win){if(G.state=='over')return;const g=G;g.state='over';hide
  const loot=newW.length?`<div class="lootl">${newW.map(w=>`<span style="color:${RARITY[w.rar].c};border-color:${RARITY[w.rar].c}">${esc(w.name)}</span>`).join('')}</div>`:'<p class="fine">No has recogido armas nuevas.</p>';
  const code='DEMO-'+(1000+Math.floor(Math.random()*9000));
  $('resb').innerHTML=win?`<h2>¡MISIÓN CUMPLIDA!</h2><div class="stats"><div><b>${mm}</b>tiempo</div><div><b>${g.kills}</b>bajas</div><div><b>${g.p.level}</b>nivel</div><div><b>${g.tokens}</b>fichas</div></div>
-  <div class="coupon"><span class="fine" style="color:#ffd9a0">RECOMPENSA DEL JEFE</span><b>PORCIÓN GRATIS CON TU COMPRA</b>en Broadway NY Pizza<br><code>${code}</code><div class="fine" style="margin-top:8px;color:#d8c0a0">Prototipo: código de muestra, no canjeable. En el juego real: válido 7 días, uno por cuenta, mayores de 18 y bases legales publicadas.</div></div>
+  <div class="coupon"><span class="fine" style="color:#ffd9a0">EJEMPLO DE PREMIO · NO CANJEABLE</span><b>PORCIÓN GRATIS CON TU COMPRA</b>en Broadway NY Pizza<br><code>${code}</code><div class="fine" style="margin-top:8px;color:#d8c0a0">Prototipo: código de muestra, no canjeable. En el juego real: válido 7 días, uno por cuenta, mayores de 18 y bases legales publicadas.</div></div>
   <div class="fine">Botín que se guarda en tu arsenal:</div>${loot}<button class="big" id="toBase" style="width:100%;margin-top:12px">VOLVER A LA PIZZERÍA</button>`
  :`<h2 style="color:#ff7a6f">TE HAN TUMBADO</h2><div class="stats"><div><b>${mm}</b>tiempo</div><div><b>${g.kills}</b>bajas</div><div><b>${g.tokens}</b>fichas</div></div><p>Las armas que encontraste se quedan en tu arsenal. Equipa la mejor y vuelve a intentarlo.</p>${loot}<button class="big" id="toBase" style="width:100%;margin-top:12px">VOLVER A LA PIZZERÍA</button>`;
  $('res').hidden=false;$('hud').hidden=true;$('tc').hidden=true;$('toBase').onclick=()=>{$('res').hidden=true;G=null;showBase()};playSong('menu')}
@@ -1280,7 +1285,7 @@ function renderBase(){$('btok').innerHTML=tokenIcon()+' '+SV.tokens+' fichas';
  const cost=40;const bb=$('buy');bb.innerHTML=`Caja de armas · ${cost} fichas`;bb.disabled=SV.tokens<cost;bb.style.opacity=SV.tokens<cost?.5:1;bb.onclick=()=>{if(SV.tokens<cost)return;SV.tokens-=cost;const w=mkWeapon(pick(Object.keys(WT)),rollRarity(10));SV.arsenal.push(serW(w));saveGame();auInit();sfx(w.rar>=2?'lootRare':'loot');renderBase();toastBase(w)};
  $('rec').textContent=SV.best?`Mejor tiempo: ${Math.floor(SV.best.time/60)}:${String(SV.best.time%60).padStart(2,'0')} · misiones completadas: ${SV.wins}`:'Aún no has completado la misión.'}
 function toastBase(w){const R=RARITY[w.rar];$('resb').innerHTML=`<h2 style="color:${R.c}">${R.n.toUpperCase()}</h2><canvas id="bi" style="width:128px;height:56px;image-rendering:pixelated"></canvas><p style="color:${R.c};font-size:20px;margin:4px 0">${esc(w.name)}</p><p class="fine">DPS ${Math.round(wDps(w))}${w.perks.length?' · '+w.perks.map(k=>PERKS[k].n).join(' · '):''}</p><button class="big" id="toBase" style="width:100%">GUARDAR EN EL ARSENAL</button>`;drawIcon($('bi'),w.spr);$('res').hidden=false;$('toBase').onclick=()=>{$('res').hidden=true}}
-function begin(){auInit();auResume();$('base').hidden=true;$('title').hidden=true;$('hud').hidden=false;$('tc').hidden=!isTouch;if(!isTouch)$('tc').hidden=true;startMission();G.startIds=G.p.w.filter(Boolean).map(w=>w.id);$('abN').innerHTML=G.p.H.abil=='bomb'?'CAJA<br>BOMBA':'TORRE<br>TA';updWeaponHUD();portrait();resize();
+function begin(){auInit();auResume();$('base').hidden=true;$('title').hidden=true;$('hud').hidden=false;$('tc').hidden=!isTouch;if(!isTouch)$('tc').hidden=true;startMission();G.startW=G.p.w.filter(Boolean);G.startIds=G.startW.map(w=>w.id);$('abN').innerHTML=G.p.H.abil=='bomb'?'CAJA<br>BOMBA':'TORRE<br>TA';updWeaponHUD();portrait();resize();
  if(isTouch){$('hint').style.opacity=1;setTimeout(()=>$('hint').style.opacity=0,7000)}
  if(!SV.seenIntro2){G.state='paused';$('tut').hidden=false}}
 $('tutok').onclick=()=>{SV.seenIntro2=true;saveGame();$('tut').hidden=true;if(G)G.state='play'};
@@ -1305,7 +1310,7 @@ addEventListener('keydown',e=>{inp.keys[e.code]=true;if(!G)return;if(e.code=='Sp
 addEventListener('keyup',e=>{inp.keys[e.code]=false});
 addEventListener('wheel',e=>{if(G&&G.state=='play')swapW()},{passive:true});
 /* ---------- pause ---------- */
-function togglePause(){if(!G)return;if(G.state=='play'){G.state='paused';hideSticks();$('pz').hidden=false;setTog()}else if(G.state=='paused'){G.state='play';$('pz').hidden=true}}
+function togglePause(){if(!G||!$('tut').hidden)return;if(G.state=='play'){G.state='paused';hideSticks();$('pz').hidden=false;setTog()}else if(G.state=='paused'){G.state='play';$('pz').hidden=true}}
 function setTog(){$('tauto').textContent='DISPARO AUTOMÁTICO: '+(SV.auto?'SÍ':'NO');$('tsfx').textContent='SONIDO: '+(SV.sfx?'SÍ':'NO');$('tmus').textContent='MÚSICA: '+(SV.mus?'SÍ':'NO')}
 $('pause').onclick=togglePause;$('resume').onclick=togglePause;
 $('tsfx').onclick=()=>{SV.sfx=!SV.sfx;setSfx(SV.sfx);saveGame();setTog()};$('tauto').onclick=()=>{SV.auto=!SV.auto;saveGame();setTog()};$('tmus').onclick=()=>{SV.mus=!SV.mus;setMus(SV.mus);saveGame();setTog()};
@@ -1331,7 +1336,7 @@ $('rotok').onclick=()=>{rotOk=true;$('rot').hidden=true};
 /* ---------- loop ---------- */
 let last=performance.now(),acc=0;
 function frame(now){let dt=(now-last)/1000;last=now;if(dt>.1)dt=.1;
- if(G&&G.cine){updateCine(dt);hud(dt)}
+ if(G&&G.cine&&G.state!='paused'){updateCine(dt);hud(dt)}
  else if(G&&(G.state=='play'||G.state=='bossdead'||G.state=='dead')){acc+=dt;const step=1/60;let n=0;while(acc>=step&&n<4){const ts=G.slowT>0?.3:1;if(G.slowT>0)G.slowT-=step;update(step*ts);acc-=step;n++}if(n==4)acc=0;hud(dt)}
  render();requestAnimationFrame(frame)}
 /* ---------- boot ---------- */
